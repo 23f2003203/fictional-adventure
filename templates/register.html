@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+</head>
+
+<body>
+    <div id="main">
+        <div id="canvas">
+            <div id="form-body">
+              <div style="text-align: center;">
+                <h1>Welcome to Quiz Master</h1>
+                <h2 style="color: rgb(245, 200, 101);"><i>Register</i></h2>
+                </div>
+                <form action="/register" method="post">
+                <div class="mb-3">
+                    <label for="Input1" class="form-label">Username(E-mail):</label>
+                    <input type="email" class="form-control" id="Input1" placeholder="shiv@gmail.com" name="email">
+                  </div>
+                <div class="mb-3">
+                    <label for="Input2" class="form-label">Password:</label>
+                    <input type="password" class="form-control" id="Input2" name="pwd">
+                  </div>
+                  <div class="mb-3">
+                    <label for="Input3" class="form-label">Fullname</label>
+                    <input type="text" class="form-control" id="Input3" placeholder="Abc xyz" name="name">
+                  </div>
+                  <div class="mb-3">
+                    <label for="Input4" class="form-label">Qualifications</label>
+                    <input type="text" class="form-control" id="Input4" placeholder="" name="qualification">
+                  </div>
+                  <!-- <div class="mb-3">
+                    <label>DOB (YYYY-MM-DD)</label>
+                    <input type="date" name="dob" class="form-control">
+                  </div> -->
+                  <div style="text-align: center;">
+                    <input type="submit" class="btn btn-primary" value="Register"><br>
+                    Already registered? <a href="/login">Login</a>
+                  </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Quiz Master</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="#">Quiz Master</a>
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+                <a class="nav-link" href="/login">Logout/Login</a>
+            </li>
+        </ul>
+    </nav>
+    <div style="padding: 50px;">
+        {% if create %}
+        <h2>Create New Chapter for Subject: {{ subject.name }}</h2>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="name">Chapter Name:</label>
+                <input type="text" name="name" id="name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="description">Description:</label>
+                <textarea name="description" id="description" class="form-control"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Chapter</button>
+        </form>
+        <a href="{{ url_for('admin_chapters', subject_id=subject.id) }}" class="btn btn-secondary mt-2">Back</a>
+        {% else %}
+        {% if subject %}
+        <h2>Chapters for Subject: {{ subject.name }}</h2>
+        <a href="{{ url_for('create_chapter', subject_id=subject.id) }}" class="btn btn-success mb-3">Create New
+            Chapter</a>
+        {% else %}
+        <h2>Chapters</h2>
+        {% endif %}
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for chapter in chapters %}
+                <tr>
+                    <td>{{ chapter.id }}</td>
+                    <td>{{ chapter.name }}</td>
+                    <td>{{ chapter.description }}</td>
+                    <td>
+                        {% if user %}
+                        <a href="{{ url_for('user_quizzes', chapter_id=chapter.id) }}"
+                            class="btn btn-primary btn-sm">View Quizzes</a>
+                        {% else %}
+                        <a href="{{ url_for('admin_quizzes', chapter_id=chapter.id) }}"
+                            class="btn btn-primary btn-sm">View Quizzes</a>
+                        <a href="{{ url_for('edit_chapter', chapter_id=chapter.id) }}"
+                            class="btn btn-success btn-sm">Edit chapter</a>
+                        <a href="{{ url_for('delete_chapter', chapter_id=chapter.id) }}" class="btn btn-dark btn-sm"
+                            onclick="return confirm('Are you sure?');">Delete</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>

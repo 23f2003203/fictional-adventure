@@ -1,0 +1,18 @@
+*{
+    margin: 0px;
+}
+#canvas{
+    width: 60%;
+    margin: auto;
+    height: 800px;
+    border:2px solid black;
+}
+#form-body{
+    width: 500px;
+    height: auto;
+    margin: auto;
+    border: 2px solid grey;
+    margin-top: 60px;
+    border-radius: 10px;
+    padding: 10px;
+}
